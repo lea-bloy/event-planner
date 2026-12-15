@@ -1,0 +1,46 @@
+name: English check
+
+# Policy: docs/decisions/0002-english-only-repo.md
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  english:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Files and file names
+        run: python3 scripts/check_english.py
+
+      - name: Commit messages (pull request)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: git log --format=%B "$BASE..$HEAD" | python3 scripts/check_english.py --stdin --label "commit messages"
+
+      - name: Commit messages (push)
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then RANGE="HEAD"; else RANGE="$BEFORE..HEAD"; fi
+          git log --format=%B "$RANGE" | python3 scripts/check_english.py --stdin --label "commit messages"
+
+      # Passed through env, never inlined, so a crafted title can't inject shell commands.
+      - name: PR title and branch name
+        if: github.event_name == 'pull_request'
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          BRANCH: ${{ github.head_ref }}
+        run: printf '%s\n%s\n' "$TITLE" "$BRANCH" | python3 scripts/check_english.py --stdin --label "PR title / branch"

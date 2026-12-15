@@ -1,0 +1,13 @@
+{
+  "recommendations": [
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "ms-python.debugpy",
+    "charliermarsh.ruff",
+    "bierner.markdown-mermaid",
+    "tamasfe.even-better-toml",
+    "linear.linear-connect",
+    "github.vscode-pull-request-github",
+    "anthropic.claude-code"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  // Open this file in VS Code (File → Open Workspace from File) to see the company layout.
+  "folders": [
+    { "name": "🏢 company — specs, docs, CI", "path": "." },
+    { "name": "🤖 agent — LangGraph CLI (course project)", "path": "apps/agent" },
+    { "name": "🖥️ server — FastAPI (bonus)", "path": "apps/server" },
+    { "name": "📱 client — React PWA (bonus)", "path": "apps/client" },
+    { "name": "🗄️ db — schema & migrations (bonus)", "path": "db" }
+  ],
+  "settings": {
+    // Each app already has its own folder above, so hide the duplicates in the company view.
+    "files.exclude": { "apps": true, "db": true },
+    "explorer.fileNesting.enabled": true,
+    "[markdown]": { "editor.wordWrap": "on" }
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-python.python",
+      "ms-python.vscode-pylance",
+      "ms-python.debugpy",
+      "charliermarsh.ruff",
+      "bierner.markdown-mermaid",
+      "tamasfe.even-better-toml",
+      "linear.linear-connect",
+      "github.vscode-pull-request-github",
+      "anthropic.claude-code"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "uv: sync", "type": "shell", "command": "uv sync", "problemMatcher": [] },
+    {
+      "label": "test",
+      "type": "shell",
+      "command": "uv run pytest -q",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    { "label": "lint", "type": "shell", "command": "uv run ruff check .", "problemMatcher": [] },
+    {
+      "label": "run agent",
+      "type": "shell",
+      "command": "uv run agent",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}
